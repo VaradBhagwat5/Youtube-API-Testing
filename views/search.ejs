@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <title>Search Results</title>
+</head>
+<body>
+  <div class="container">
+    <form action="/search" method="post" class="search-form">
+      <input
+        type="search"
+        name="searchTerm"
+        placeholder="Search for videos..."
+        value="<%= searchTerm %>"
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <% if (items) { %>
+      <div class="results-grid">
+        <% items.forEach(item => { %>
+          <div class="search-result">
+            <img src="<%= item.snippet.thumbnails.default.url %>" alt="Thumbnail" />
+            <div class="result-info">
+              <h2><%= item.snippet.title %></h2>
+              <p><strong>Channel ID:</strong> <%= item.snippet.channelId %></p>
+              <p><%= item.snippet.description %></p>
+              <form action="/details" method="post">
+                <input type="hidden" name="channelId" value="<%= item.snippet.channelId %>">
+                <input type="hidden" name="channelName" value="<%= item.snippet.title %>">
+                <input type="hidden" name="thumbnail" value="<%= item.snippet.thumbnails.default.url %>">
+                <input type="hidden" name="description" value="<%= item.snippet.description %>">
+
+                <button type="submit">View Details</button>
+            </form>
+
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="error-msg">No results found.</p>
+    <% } %>
+  </div>
+</body>
+</html>

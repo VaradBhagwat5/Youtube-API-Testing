@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Channel Details</title>
+    <link rel="stylesheet" href="/styles/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <% if (locals.items) { %>
+      <div class="channel-details">
+        <img
+          src="<%= items.thumbnail %>"
+          alt="Thumbnail"
+          class="channel-thumbnail"
+        />
+
+        <h2 class="channel-name"><%= items.channelName %></h2>
+        <p class="channel-id">
+          <strong>Channel ID:</strong> <%= items.channelId %>
+        </p>
+        <p class="channel-description"><%= items.description %></p>
+
+        <div class="stats">
+          <h3>Statistics</h3>
+          <p><strong>Views:</strong> <%= items.stats.viewCount %></p>
+          <p>
+            <strong>Subscribers:</strong> <%= items.stats.subscriberCount %>
+          </p>
+          <p><strong>Videos:</strong> <%= items.stats.videoCount %></p>
+        </div>
+
+        <div class="topics">
+          <h3>Related Topics</h3>
+          <p>This channel is related to these topics:</p>
+          <ul>
+            <% items.topic.forEach(element => { %>
+            <li><a href="<%= element %>" target="_blank"><%= element %></a></li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+      <% } else { %>
+      <h1 class="error-msg">No response received</h1>
+      <% } %>
+    </div>
+  </body>
+</html>
